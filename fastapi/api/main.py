@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .database import engine, Base
-from .routers import auth
+from .routers import auth, workouts, routines
 
 app = FastAPI()
 Base.metadata.create_all(bind=engine)
@@ -19,3 +19,5 @@ def health_check():
     return {"status": "ok"}
 
 app.include_router(auth.router)
+app.include_router(workouts.router)
+app.include_router(routines.router)

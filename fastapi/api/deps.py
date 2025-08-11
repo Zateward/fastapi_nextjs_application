@@ -22,7 +22,7 @@ def get_db():
 
 db_dependecy = Annotated[Session, Depends(get_db)]
 bycrypt_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-oauth2bearer = OAuth2PasswordBearer(tokenUrl="token")
+oauth2bearer = OAuth2PasswordBearer(tokenUrl="auth/token")
 oauth2bearer_dependency = Annotated[str, Depends(oauth2bearer)]
 
 async def get_current_user(token: oauth2bearer_dependency):
@@ -42,4 +42,4 @@ async def get_current_user(token: oauth2bearer_dependency):
             detail="Could not validate credentials",
         )
 
-user_dependency: Annotated[dict, Depends(get_current_user)]
+user_dependency = Annotated[dict, Depends(get_current_user)]
